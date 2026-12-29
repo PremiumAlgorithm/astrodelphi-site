@@ -175,13 +175,15 @@ var BETA = 'https://2ad19ab8.sibforms.com/serve/MUIFAKyLixg6IK7EgfPbTE1sTZm9g2-F
       .catch(function () { again(); n.textContent = 'That did not go through. Please try again in a moment.'; });
   });
 })();
-/* Signing in. The hidden page lies in private.json, sealed (AES-256-GCM). Its key is sealed once per account under a key made from the e-mail address
+/* Signing in. A hidden page lies in private.json and another in inner.json, each sealed (AES-256-GCM). Its key is sealed once per account under a key made from the e-mail address
    and the password (PBKDF2-SHA256). The right pair opens it here in the browser; nothing is sent anywhere. Made by growth/portal.py of AstroEngine. */
 (function () {
   var top = document.getElementById('top'), tb = document.getElementById('tb'), f = document.getElementById('si'), se = document.getElementById('se'), sp = document.getElementById('sp'),
       sm = document.getElementById('sm'), pub = document.getElementById('pub'), priv = document.getElementById('priv'), S = window.crypto && crypto.subtle;
   function bytes(t) { var s = atob(t), a = new Uint8Array(s.length), i; for (i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
-  function sealed() { return fetch('private.json', {cache: 'no-store'}).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  var FILES = ['private.json', 'inner.json'];      /* two hidden parts, each with its own accounts; a pair opens the one it belongs to */
+  function sealed(i) { return fetch(FILES[i], {cache: 'no-store'}).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  function signIn(i) { if (i >= FILES.length) return Promise.resolve(null); return sealed(i).then(function (d) { return keyOf(se.value, sp.value, d).then(function (k) { return tryAll(k, d, 0); }); }).catch(function () { if (i === 0) throw 0; return null; }).then(function (r) { if (r) { r.at = i; return r; } return signIn(i + 1); }); }
   function open(k, blob) { return S.decrypt({name: 'AES-GCM', iv: blob.slice(0, 12)}, k, blob.slice(12)); }
   function page(raw, d) { return S.importKey('raw', raw, 'AES-GCM', false, ['decrypt']).then(function (k) { return open(k, bytes(d.page)); }).then(function (b) { return new TextDecoder().decode(b); }); }
   function keyOf(email, pw, d) {
@@ -203,15 +205,15 @@ var BETA = 'https://2ad19ab8.sibforms.com/serve/MUIFAKyLixg6IK7EgfPbTE1sTZm9g2-F
     ev.preventDefault();
     if (!S) { sm.textContent = 'This browser cannot sign in here.'; return; }
     var go = f.querySelector('button'); go.disabled = true; sm.textContent = 'One moment.';
-    sealed().then(function (d) { return keyOf(se.value, sp.value, d).then(function (k) { return tryAll(k, d, 0); }); }).then(function (r) {
+    signIn(0).then(function (r) {
       go.disabled = false;
       if (!r) { sm.textContent = 'That email and password do not match.'; return; }
-      try { sessionStorage.setItem('delphi.k', btoa(String.fromCharCode.apply(null, new Uint8Array(r.raw)))); } catch (e) {}
+      try { sessionStorage.setItem('delphi.k', r.at + ':' + btoa(String.fromCharCode.apply(null, new Uint8Array(r.raw)))); } catch (e) {}
       show(r.html);
     }).catch(function () { go.disabled = false; sm.textContent = 'Signing in is not possible right now.'; });
   });
   var kept = null; try { kept = sessionStorage.getItem('delphi.k'); } catch (e) {}
-  if (kept && S) sealed().then(function (d) { return page(bytes(kept), d); }).then(show).catch(out);
+  if (kept && S) { var at = /^\d:/.test(kept) ? +kept[0] : 0; kept = kept.replace(/^\d:/, ''); sealed(at).then(function (d) { return page(bytes(kept), d); }).then(show).catch(out); }
 })();
 /* Passages from the library behind Delphi, word for word from the edition named. A new one every 30 seconds. */
 var QUOTES = [
