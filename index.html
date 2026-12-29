@@ -34,11 +34,12 @@ h1{font:400 clamp(34px,6.4vw,64px)/1 var(--serif);letter-spacing:.34em;text-tran
 .lead{font:400 clamp(17px,2.2vw,20px)/1.6 var(--serif);color:var(--ink);margin:0 auto;max-width:27em}
 .state{margin:22px 0 0;color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+[hidden]{display:none!important}
 .btn{font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:14px 24px;min-width:200px;border:1px solid var(--line);border-radius:3px;background:rgba(11,7,5,.55);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
 .btn:hover,.btn:focus-visible{border-color:var(--acc);outline:none}
 .btn.one{background:var(--acc);border-color:var(--acc);color:#140c06}
 .btn.one:hover,.btn.one:focus-visible{background:#e89a4c}
-.note{min-height:1.6em;margin:14px 0 0;font-size:13.5px;color:var(--soft)}
+.note{min-height:1.6em;margin:12px 0 0;font-size:13.5px;color:var(--soft)}
 section{padding:clamp(32px,4.5vw,56px) 24px;max-width:1040px;margin:0 auto}
 .three{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3vw,40px);max-width:1200px}
 @media (max-width:1000px){.three{grid-template-columns:repeat(2,1fr)}}
@@ -63,11 +64,52 @@ footer p{margin:0}
 @media (max-width:640px){.ph{display:block}}
 @media (max-width:370px){.lead{font-size:14px}.hero{padding-left:12px;padding-right:12px}}
 @media (max-width:640px){.hero{--w:min(165vmin,104svh)}}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ic{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:3px;background:rgba(11,7,5,.55);color:var(--soft);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.ic:hover,.ic:focus-visible{border-color:var(--acc);color:var(--ink);outline:none}
+.ic.go{background:var(--acc);border-color:var(--acc);color:#140c06;flex:none}
+.ic.go:hover,.ic.go:focus-visible{background:#e89a4c;color:#140c06}
+.ic[disabled]{opacity:.5;cursor:default}
+.top{position:absolute;left:0;right:0;top:0;z-index:5}
+.tog{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));border-color:transparent;background:none}
+.tog span{display:none}
+.tog .i-in{display:block}
+.top.open .tog .i-in,.top.in .tog .i-in{display:none}
+.top.open .tog .i-up{display:block}
+.top.in:not(.open) .tog .i-out{display:block}
+.tray{overflow:hidden;max-height:0;visibility:hidden;background:rgba(11,7,5,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:max-height .35s ease,border-color .35s ease,visibility 0s .35s}
+.top.open .tray{max-height:240px;visibility:visible;border-bottom-color:var(--line);transition:max-height .35s ease,border-color .35s ease}
+.tray .row{max-width:720px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 70px 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.fld{display:flex;align-items:center;gap:10px;flex:1 1 210px;min-width:0;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:3px;background:rgba(11,7,5,.55);color:var(--soft);transition:border-color .2s}
+.fld:focus-within{border-color:var(--acc)}
+.fld svg{flex:none;width:18px;height:18px}
+.fld input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:400 15px/1 var(--sans)}
+.fld input::placeholder{color:var(--dim)}
+.msg{min-height:1.5em;margin:10px 16px 14px;text-align:center;font-size:13.5px;color:var(--soft)}
+.beta{max-width:420px;margin:14px auto 0}
+.beta .fld{flex-basis:240px}
+.pv{max-width:760px;margin:0 auto;padding:clamp(120px,22svh,220px) 24px clamp(80px,14svh,160px);text-align:center;min-height:70svh}
+.pv h2{font:400 clamp(28px,5vw,44px)/1.1 var(--serif);letter-spacing:.3em;text-transform:uppercase;margin:14px 0 22px .3em}
+.pv p{color:var(--soft)}
+.pv .cap{color:var(--acc)}
 @keyframes rise{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.in{animation:none}}
 </style>
 </head>
 <body>
+<div class="top" id="top">
+  <div class="tray" id="tray">
+    <form class="row" id="si">
+      <label class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 7l8 6 8-6"/></svg><input type="email" id="se" placeholder="Email" autocomplete="username" required></label>
+      <label class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9" rx="1.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><input type="password" id="sp" placeholder="Password" autocomplete="current-password" required></label>
+      <button class="ic go" type="submit" aria-label="Sign in" title="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <p class="msg" id="sm" role="status"></p>
+  </div>
+  <button class="ic tog" id="tb" type="button" aria-expanded="false" aria-controls="tray" aria-label="Sign in" title="Sign in"><span class="i-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></span><span class="i-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span><span class="i-out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h4.5v14H14M4 12h10M10 8l4 4-4 4"/></svg></span></button>
+</div>
+<div id="pub">
 <header class="hero">
   <div class="sky" aria-hidden="true"><img src="sky.jpg" alt=""><video id="v" muted loop playsinline preload="none" poster="sky.jpg"></video></div>
   <div class="veil" aria-hidden="true"></div>
@@ -77,7 +119,11 @@ footer p{margin:0}
     <div class="rule"></div>
     <p class="lead">An instrument for charting the stars: <span class="ph">the sky as it stands, </span><span class="ph">&amp; the tradition which guides us.</span></p>
     <p class="cap state">In private testing</p>
-    <div class="acts"><button class="btn one" type="button" data-say="Beta sign-up is not open yet.">Sign up for Beta</button><button class="btn" type="button" data-say="The investor portal is not open yet.">Investor Portal</button></div>
+    <div class="acts"><button class="btn one" id="bb" type="button" aria-expanded="false" aria-controls="bf">Sign up for Beta</button></div>
+    <form class="row beta" id="bf" hidden>
+      <label class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 7l8 6 8-6"/></svg><input type="email" id="be" placeholder="Your email" autocomplete="email" required></label>
+      <button class="ic go" type="submit" aria-label="Sign up" title="Sign up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
     <p class="note" id="note" role="status"></p>
   </div>
 </header>
@@ -88,10 +134,62 @@ footer p{margin:0}
   <div><div class="peek"><img src="peek-3.jpg" alt="Part of a chart wheel" loading="lazy" width="800" height="450"></div><p class="cap">III</p><h2>A chart you can explore</h2><p>Turn the chart, move it through time, and open any planet, sign or aspect to see what it is and why it is read as it is. Astrology is learned by handling it, and with it a closer understanding of oneself.</p></div>
   <div><div class="peek names" aria-hidden="true"><span>Leonardo da Vinci<i>1452</i></span><span>Elizabeth I<i>1533</i></span><span>Galileo Galilei<i>1564</i></span><span>Johannes Kepler<i>1571</i></span><span>Isaac Newton<i>1642</i></span><span>Marie Curie<i>1867</i></span></div><p class="cap">IV</p><h2>Famous and historic figures</h2><p>The charts of thousands of public and historical figures, from antiquity to the present, drawn from open records with the source named. Set your own chart beside theirs.</p></div>
 </section>
+</div>
+<main id="priv" hidden></main>
 <footer><p class="cap">Delphi &nbsp;·&nbsp; astrodelphi.io</p><p class="pow">Powered by AstroEngine v0.32.1</p></footer>
 <script>
-/* The two buttons lead nowhere yet: they say so. */
-[].forEach.call(document.querySelectorAll('.btn'), function (b) { b.addEventListener('click', function () { document.getElementById('note').textContent = b.getAttribute('data-say'); }); });
+/* Sign-up for the beta: the field opens under the button. BETA is the address the e-mail is sent to; while it is empty the page says so and keeps nothing. */
+var BETA = '';
+(function () {
+  var b = document.getElementById('bb'), f = document.getElementById('bf'), e = document.getElementById('be'), n = document.getElementById('note');
+  b.addEventListener('click', function () { var o = f.hidden; f.hidden = !o; b.setAttribute('aria-expanded', String(o)); n.textContent = ''; if (o) e.focus(); });
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!BETA) { n.textContent = 'Sign-up is not connected yet. Please come back shortly.'; return; }
+    n.textContent = 'One moment.';
+    fetch(BETA, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify({email: e.value.trim()})})
+      .then(function (r) { if (!r.ok) throw 0; f.hidden = true; b.disabled = true; n.textContent = 'Thank you. A confirmation is on its way to your inbox.'; })
+      .catch(function () { n.textContent = 'That did not go through. Please try again in a moment.'; });
+  });
+})();
+/* Signing in. The hidden page lies in private.json, sealed (AES-256-GCM). Its key is sealed once per account under a key made from the e-mail address
+   and the password (PBKDF2-SHA256). The right pair opens it here in the browser; nothing is sent anywhere. Made by growth/portal.py of AstroEngine. */
+(function () {
+  var top = document.getElementById('top'), tb = document.getElementById('tb'), f = document.getElementById('si'), se = document.getElementById('se'), sp = document.getElementById('sp'),
+      sm = document.getElementById('sm'), pub = document.getElementById('pub'), priv = document.getElementById('priv'), S = window.crypto && crypto.subtle;
+  function bytes(t) { var s = atob(t), a = new Uint8Array(s.length), i; for (i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+  function sealed() { return fetch('private.json', {cache: 'no-store'}).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  function open(k, blob) { return S.decrypt({name: 'AES-GCM', iv: blob.slice(0, 12)}, k, blob.slice(12)); }
+  function page(raw, d) { return S.importKey('raw', raw, 'AES-GCM', false, ['decrypt']).then(function (k) { return open(k, bytes(d.page)); }).then(function (b) { return new TextDecoder().decode(b); }); }
+  function keyOf(email, pw, d) {
+    var e = new TextEncoder(), a = bytes(d.salt), m = e.encode(email.trim().toLowerCase()), j = new Uint8Array(a.length + m.length); j.set(a); j.set(m, a.length);
+    return Promise.all([S.digest('SHA-256', j), S.importKey('raw', e.encode(pw.trim()), 'PBKDF2', false, ['deriveKey'])]).then(function (r) {
+      return S.deriveKey({name: 'PBKDF2', salt: r[0], iterations: d.rounds, hash: 'SHA-256'}, r[1], {name: 'AES-GCM', length: 256}, false, ['decrypt']); });
+  }
+  function tryAll(k, d, i) { if (i >= d.keys.length) return Promise.resolve(null); return open(k, bytes(d.keys[i])).then(function (raw) { return page(raw, d).then(function (h) { return {raw: raw, html: h}; }); }).catch(function () { return tryAll(k, d, i + 1); }); }
+  function shut() { top.classList.remove('open'); tb.setAttribute('aria-expanded', 'false'); }
+  function label() { var t = top.classList.contains('open') ? 'Close' : top.classList.contains('in') ? 'Sign out' : 'Sign in'; tb.setAttribute('aria-label', t); tb.title = t; }
+  function show(html) { priv.innerHTML = html; priv.hidden = false; pub.hidden = true; top.classList.add('in'); shut(); label(); sp.value = ''; sm.textContent = ''; scrollTo(0, 0); }
+  function out() { try { sessionStorage.removeItem('delphi.k'); } catch (e) {} priv.innerHTML = ''; priv.hidden = true; pub.hidden = false; top.classList.remove('in'); label(); }
+  tb.addEventListener('click', function () {
+    if (top.classList.contains('in')) return out();
+    var o = !top.classList.contains('open'); top.classList.toggle('open', o); tb.setAttribute('aria-expanded', String(o)); label(); if (o) setTimeout(function () { se.focus(); }, 60);
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && top.classList.contains('open')) { shut(); label(); tb.focus(); } });
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!S) { sm.textContent = 'This browser cannot sign in here.'; return; }
+    var go = f.querySelector('button'); go.disabled = true; sm.textContent = 'One moment.';
+    sealed().then(function (d) { return keyOf(se.value, sp.value, d).then(function (k) { return tryAll(k, d, 0); }); }).then(function (r) {
+      go.disabled = false;
+      if (!r) { sm.textContent = 'That email and password do not match.'; return; }
+      try { sessionStorage.setItem('delphi.k', btoa(String.fromCharCode.apply(null, new Uint8Array(r.raw)))); } catch (e) {}
+      show(r.html);
+    }).catch(function () { go.disabled = false; sm.textContent = 'Signing in is not possible right now.'; });
+  });
+  var kept = null; try { kept = sessionStorage.getItem('delphi.k'); } catch (e) {}
+  if (kept && S) sealed().then(function (d) { return page(bytes(kept), d); }).then(show).catch(out);
+})();
 /* Passages from the library behind Delphi, word for word from the edition named. A new one every 30 seconds. */
 var QUOTES = [
  {
