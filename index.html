@@ -132,17 +132,19 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 <main id="priv" hidden></main>
 <footer><p class="cap">Delphi &nbsp;·&nbsp; astrodelphi.io</p><p class="pow">Powered by AstroEngine v0.32.1</p></footer>
 <script>
-/* Sign-up for the beta: the field opens under the button. BETA is the address the e-mail is sent to; while it is empty the page says so and keeps nothing. */
-var BETA = '';
+/* Sign-up for the beta: the field opens under the button. BETA is the address of the sign-up form at the mailing service, which keeps the list and sends the confirmation. */
+var BETA = 'https://2ad19ab8.sibforms.com/serve/MUIFAKyLixg6IK7EgfPbTE1sTZm9g2-FSugSPvf4dbSJ4CmggwComO1Ao4PYFx7-C3rmLQd9qygdf4pErgDaD2oN5_lBYh5cevziLxxIkoZ1ov3LqH7DOJEz3qSWpid3KT4wW5i86PuBFvMhh_5Y40ZVBYucRI4rYj9XU7BH4ReZCaMkQim5Jz3AZ-h2vusbUcMDhWO5rerTFQ95xA==';
 (function () {
   var b = document.getElementById('bb'), f = document.getElementById('bf'), e = document.getElementById('be'), n = document.getElementById('note');
-  b.addEventListener('click', function () { var o = f.hidden; f.hidden = !o; b.setAttribute('aria-expanded', String(o)); n.textContent = ''; if (o) e.focus(); });
+  b.addEventListener('click', function () { var o = f.hidden; f.hidden = !o; b.setAttribute('aria-expanded', String(o)); n.textContent = o ? 'Your address is used only for the beta: a confirmation now, the download link later.' : ''; if (o) e.focus(); });
   f.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (!BETA) { n.textContent = 'Sign-up is not connected yet. Please come back shortly.'; return; }
     n.textContent = 'One moment.';
-    fetch(BETA, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify({email: e.value.trim()})})
-      .then(function (r) { if (!r.ok) throw 0; f.hidden = true; b.disabled = true; n.textContent = 'Thank you. A confirmation is on its way to your inbox.'; })
+    var d = new FormData(); d.append('EMAIL', e.value.trim()); d.append('email_address_check', ''); d.append('locale', 'en');
+    fetch(BETA + '?isAjax=1', {method: 'POST', body: d})
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j || !j.success) { n.textContent = j && j.errors && j.errors.EMAIL ? 'Please check the address and try again.' : 'That did not go through. Please try again in a moment.'; return; } f.hidden = true; b.disabled = true; n.textContent = 'Thank you. A confirmation is on its way to your inbox.'; })
       .catch(function () { n.textContent = 'That did not go through. Please try again in a moment.'; });
   });
 })();
