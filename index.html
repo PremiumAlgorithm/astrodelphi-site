@@ -241,32 +241,31 @@ var QUOTES = [
   v.preload = 'auto';
   var p = v.play(); if (p && p.catch) p.catch(function () {});
 })();
-/* The name shifts into its Greek spelling and back. Each letter flickers through other Greek letters before it settles, one after another; between shifts a single letter now and then stirs. It stays longer in English. */
+/* The name shifts into its Greek spelling and back. Each letter flickers through other Greek letters before it settles, one after another; the word stands clear between shifts, longer in English. */
 (function () {
   var h = document.getElementById('nm');
   if (!h || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  var EN = 'DELPHI', GR = '\u0394E\u039B\u03A6OI', POOL = '\u0394\u0398\u039B\u039E\u03A0\u03A3\u03A6\u03A8\u03A9\u0393', fs = parseFloat(getComputedStyle(h).fontSize), c = [], now = EN, busy = false;
+  var EN = 'DELPHI', GR = '\u0394E\u039B\u03A6OI', POOL = '\u0394\u0398\u039B\u039E\u03A0\u03A3\u03A6\u03A8\u03A9\u0393', fs = parseFloat(getComputedStyle(h).fontSize), c = [];
   h.textContent = '';
   for (var i = 0; i < 6; i++) { var x = document.createElement('span'); x.setAttribute('aria-hidden', 'true'); x.textContent = EN[i]; h.appendChild(x); c.push(x); }
   c.forEach(function (x) { x.style.width = (x.getBoundingClientRect().width / fs) + 'em'; });
   function rnd(n) { return Math.floor(Math.random() * n); }
-  /* One letter flickers for a number of beats, then settles on its final form. */
+  /* One letter flutters for a set number of even beats, then settles on its final form. */
   function flick(x, end, beats, done) {
     var k = 0; x.classList.add('t');
     (function step() {
       if (k++ >= beats) { x.textContent = end; x.style.opacity = ''; x.classList.remove('t'); if (done) done(); return; }
-      x.textContent = POOL[rnd(POOL.length)]; x.style.opacity = (.45 + Math.random() * .55).toFixed(2);
-      setTimeout(step, 45 + rnd(50));
+      x.textContent = POOL[rnd(POOL.length)]; x.style.opacity = k % 2 ? '.62' : '.95';
+      setTimeout(step, 58);
     })();
   }
+  /* A wave from left to right: every letter flutters the same length of time, each starting a little after the one before, so the whole word is in motion as the wave passes. */
   function shift(to, done) {
-    busy = true; var left = 6;
-    c.forEach(function (x, i) { setTimeout(function () { flick(x, to[i], 7 + i * 2 + rnd(4), function () { if (!--left) { now = to; busy = false; if (done) done(); } }); }, i * 110 + rnd(60)); });
+    var left = 6;
+    c.forEach(function (x, i) { setTimeout(function () { flick(x, to[i], 11, function () { if (!--left && done) done(); }); }, i * 105); });
   }
-  function stir() { if (!busy && !document.hidden) { var i = rnd(6); flick(c[i], now[i], 3 + rnd(3)); } setTimeout(stir, 2600 + rnd(3800)); }
-  var W = window.DELPHI_T || [12000, 4500];
+  var W = window.DELPHI_T || [5500, 3400];
   (function go() { setTimeout(function () { shift(GR, function () { setTimeout(function () { shift(EN, go); }, W[1]); }); }, W[0]); })();
-  setTimeout(stir, 5000);
 })();
 </script>
 </body>
