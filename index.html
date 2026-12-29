@@ -96,6 +96,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 @keyframes rise{from{opacity:0}to{opacity:1}}
 h1 span{display:inline-block;text-align:center;transition:transform .24s ease-in}
 h1 span.t{transform:rotateX(90deg)}
+h1 span.g{font-style:italic}
 @media (prefers-reduced-motion:reduce){.in{animation:none}}
 </style>
 </head>
@@ -245,7 +246,7 @@ var QUOTES = [
   h.textContent = '';
   for (var i = 0; i < 6; i++) { var x = document.createElement('span'); x.setAttribute('aria-hidden', 'true'); x.textContent = EN[i]; h.appendChild(x); c.push(x); }
   c.forEach(function (x) { x.style.width = (x.getBoundingClientRect().width / fs) + 'em'; });
-  function turn(to) { c.forEach(function (x, i) { setTimeout(function () { x.classList.add('t'); setTimeout(function () { x.textContent = to[i]; x.classList.remove('t'); }, 250); }, i * 170); }); }
+  function turn(to) { c.forEach(function (x, i) { setTimeout(function () { x.classList.add('t'); setTimeout(function () { x.textContent = to[i]; x.classList.toggle('g', to === GR); x.classList.remove('t'); }, 250); }, i * 170); }); }
   var W = window.DELPHI_T || [14000, 4500];
   (function go() { setTimeout(function () { turn(GR); setTimeout(function () { turn(EN); go(); }, W[1]); }, W[0]); })();
 })();
