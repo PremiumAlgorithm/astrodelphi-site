@@ -42,7 +42,12 @@ section{padding:clamp(32px,4.5vw,56px) 24px;max-width:1040px;margin:0 auto}
 .three{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3vw,40px);max-width:1200px}
 @media (max-width:1000px){.three{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.three{grid-template-columns:1fr}}
-.three div{border-top:1px solid var(--line);padding-top:24px}
+.three>div{padding-top:0}
+.peek{aspect-ratio:16/9;margin:0 0 20px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#0b0705}
+.peek img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;-webkit-mask-image:radial-gradient(ellipse 75% 80% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 75% 80% at 50% 50%,#000 45%,transparent 100%)}
+.names{display:flex;flex-direction:column;justify-content:flex-start;padding:14px 18px 0;font:400 14.5px/1.75 var(--serif);color:var(--ink);-webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent 96%);mask-image:linear-gradient(to bottom,#000 35%,transparent 96%)}
+.names span{display:flex;justify-content:space-between;border-bottom:1px solid rgba(217,138,60,.12)}
+.names i{font:400 12.5px/2 var(--sans);color:var(--soft);font-style:normal;letter-spacing:.08em}
 .three .cap{color:var(--acc);margin:0 0 16px}
 .three h2{font:500 21px/1.3 var(--serif);margin:0 0 10px;color:var(--ink)}
 .three p{margin:0;color:var(--soft)}
@@ -76,10 +81,10 @@ footer p{margin:0}
 </header>
 <section class="quote"><p class="cap" style="color:var(--acc);margin:0 0 8px">From the library</p><figure id="q"><blockquote></blockquote><figcaption></figcaption></figure></section>
 <section class="three">
-  <div><p class="cap">I</p><h2>The sky as it stood</h2><p>A birth chart shown as the sky itself, in three dimensions. Positions are calculated astronomy, tested against the Swiss Ephemeris and NASA JPL.</p></div>
-  <div><p class="cap">II</p><h2>The tradition, with its sources</h2><p>Interpretation is given as tradition and named as such: which author, which book, which page. Nothing is presented without where it comes from.</p></div>
-  <div><p class="cap">III</p><h2>A chart you can explore</h2><p>Turn the chart, move it through time, and open any planet, sign or aspect to see what it is and why it is read as it is. Astrology is learned by handling it, and with it a closer understanding of oneself.</p></div>
-  <div><p class="cap">IV</p><h2>Famous and historic figures</h2><p>The charts of thousands of public and historical figures, from antiquity to the present, drawn from open records with the source named. Set your own chart beside theirs.</p></div>
+  <div><div class="peek"><img src="peek-1.jpg" alt="A close view of Saturn in the sky viewer" loading="lazy" width="800" height="450"></div><p class="cap">I</p><h2>The sky as it stood</h2><p>A birth chart shown as the sky itself, in three dimensions. Positions are calculated astronomy, tested against the Swiss Ephemeris and NASA JPL.</p></div>
+  <div><div class="peek"><img src="peek-2.jpg" alt="Lines from a page of Ptolemy printed in 1822" loading="lazy" width="800" height="450"></div><p class="cap">II</p><h2>The tradition, with its sources</h2><p>Interpretation is given as tradition and named as such: which author, which book, which page. Nothing is presented without where it comes from.</p></div>
+  <div><div class="peek"><img src="peek-3.jpg" alt="Part of a chart wheel" loading="lazy" width="800" height="450"></div><p class="cap">III</p><h2>A chart you can explore</h2><p>Turn the chart, move it through time, and open any planet, sign or aspect to see what it is and why it is read as it is. Astrology is learned by handling it, and with it a closer understanding of oneself.</p></div>
+  <div><div class="peek names" aria-hidden="true"><span>Leonardo da Vinci<i>1452</i></span><span>Elizabeth I<i>1533</i></span><span>Galileo Galilei<i>1564</i></span><span>Johannes Kepler<i>1571</i></span><span>Isaac Newton<i>1642</i></span><span>Marie Curie<i>1867</i></span></div><p class="cap">IV</p><h2>Famous and historic figures</h2><p>The charts of thousands of public and historical figures, from antiquity to the present, drawn from open records with the source named. Set your own chart beside theirs.</p></div>
 </section>
 <footer><p class="cap">Delphi &nbsp;·&nbsp; astrodelphi.io</p><p class="pow">Powered by AstroEngine v0.32.1</p></footer>
 <script>
