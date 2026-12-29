@@ -162,7 +162,7 @@ var BETA = 'https://2ad19ab8.sibforms.com/serve/MUIFAKyLixg6IK7EgfPbTE1sTZm9g2-F
     var d = new FormData(); d.append('EMAIL', e.value.trim()); d.append('email_address_check', ''); d.append('locale', 'en'); if (tok) { d.append('cf-turnstile-response', tok); d.append('g-recaptcha-response', tok); }      /* the mailing service reads it under the second name */
     fetch(BETA + '?isAjax=1', {method: 'POST', body: d})
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j || !j.success) { n.textContent = j && j.errors && j.errors.EMAIL ? 'Please check the address and try again.' : j && j.errors && j.errors['g-recaptcha-response'] ? 'Please complete the check below, then try again.' : 'That did not go through. Please try again in a moment.'; again(); return; } f.hidden = true; cap.hidden = true; b.disabled = true; n.textContent = 'Thank you. A confirmation is on its way to your inbox.'; })
+      .then(function (j) { if (!j || !j.success) { n.textContent = j && j.errors && j.errors.EMAIL ? 'Please check the address and try again.' : j && j.errors && (j.errors['cf-turnstile-response'] || j.errors['g-recaptcha-response']) ? 'Please complete the check below, then try again.' : 'That did not go through. Please try again in a moment.'; again(); return; } f.hidden = true; cap.hidden = true; b.disabled = true; n.textContent = 'Thank you. A confirmation is on its way to your inbox.'; })
       .catch(function () { again(); n.textContent = 'That did not go through. Please try again in a moment.'; });
   });
 })();
