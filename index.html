@@ -97,8 +97,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 .pv p{color:var(--soft)}
 .pv .cap{color:var(--acc)}
 @keyframes rise{from{opacity:0}to{opacity:1}}
-h1 span{display:inline-block;text-align:center;transition:transform .11s ease-in}
-h1 span.t{transform:rotateX(90deg)}
+h1 span{display:inline-block;text-align:center;transition:color .9s ease,text-shadow .9s ease,opacity .3s ease}
+h1 span.t{color:#f0a557;text-shadow:0 0 .18em rgba(255,154,58,.75),0 0 .5em rgba(224,112,28,.35);transition:none}
 @media (prefers-reduced-motion:reduce){.in,.aura{animation:none}}
 </style>
 </head>
@@ -241,17 +241,32 @@ var QUOTES = [
   v.preload = 'auto';
   var p = v.play(); if (p && p.catch) p.catch(function () {});
 })();
-/* The name turns letter by letter into its Greek spelling and back. It stays longer in English. */
+/* The name shifts into its Greek spelling and back. Each letter flickers through other Greek letters before it settles, one after another; between shifts a single letter now and then stirs. It stays longer in English. */
 (function () {
   var h = document.getElementById('nm');
   if (!h || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  var EN = 'DELPHI', GR = '\u0394E\u039B\u03A6OI', fs = parseFloat(getComputedStyle(h).fontSize), c = [];
+  var EN = 'DELPHI', GR = '\u0394E\u039B\u03A6OI', POOL = '\u0394\u0398\u039B\u039E\u03A0\u03A3\u03A6\u03A8\u03A9\u0393', fs = parseFloat(getComputedStyle(h).fontSize), c = [], now = EN, busy = false;
   h.textContent = '';
   for (var i = 0; i < 6; i++) { var x = document.createElement('span'); x.setAttribute('aria-hidden', 'true'); x.textContent = EN[i]; h.appendChild(x); c.push(x); }
   c.forEach(function (x) { x.style.width = (x.getBoundingClientRect().width / fs) + 'em'; });
-  function turn(to) { c.forEach(function (x, i) { setTimeout(function () { x.classList.add('t'); setTimeout(function () { x.textContent = to[i]; x.classList.remove('t'); }, 120); }, i * 75); }); }
-  var W = window.DELPHI_T || [14000, 4500];
-  (function go() { setTimeout(function () { turn(GR); setTimeout(function () { turn(EN); go(); }, W[1]); }, W[0]); })();
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  /* One letter flickers for a number of beats, then settles on its final form. */
+  function flick(x, end, beats, done) {
+    var k = 0; x.classList.add('t');
+    (function step() {
+      if (k++ >= beats) { x.textContent = end; x.style.opacity = ''; x.classList.remove('t'); if (done) done(); return; }
+      x.textContent = POOL[rnd(POOL.length)]; x.style.opacity = (.45 + Math.random() * .55).toFixed(2);
+      setTimeout(step, 45 + rnd(50));
+    })();
+  }
+  function shift(to, done) {
+    busy = true; var left = 6;
+    c.forEach(function (x, i) { setTimeout(function () { flick(x, to[i], 7 + i * 2 + rnd(4), function () { if (!--left) { now = to; busy = false; if (done) done(); } }); }, i * 110 + rnd(60)); });
+  }
+  function stir() { if (!busy && !document.hidden) { var i = rnd(6); flick(c[i], now[i], 3 + rnd(3)); } setTimeout(stir, 2600 + rnd(3800)); }
+  var W = window.DELPHI_T || [12000, 4500];
+  (function go() { setTimeout(function () { shift(GR, function () { setTimeout(function () { shift(EN, go); }, W[1]); }); }, W[0]); })();
+  setTimeout(stir, 5000);
 })();
 </script>
 </body>
