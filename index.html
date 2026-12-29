@@ -94,6 +94,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 .pv p{color:var(--soft)}
 .pv .cap{color:var(--acc)}
 @keyframes rise{from{opacity:0}to{opacity:1}}
+h1 span{display:inline-block;text-align:center;transition:transform .24s ease-in}
+h1 span.t{transform:rotateX(90deg)}
 @media (prefers-reduced-motion:reduce){.in{animation:none}}
 </style>
 </head>
@@ -114,7 +116,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
   <div class="sky" aria-hidden="true"><img src="sky.jpg" alt=""><video id="v" muted loop playsinline preload="none" poster="sky.jpg"></video></div>
   <div class="veil" aria-hidden="true"></div>
   <div class="in">
-    <h1>Delphi</h1>
+    <h1 id="nm" aria-label="Delphi">Delphi</h1>
     <p class="by">Powered by AstroEngine v0.32.1</p>
     <div class="rule"></div>
     <p class="lead">An instrument for charting the stars: <span class="ph">the sky as it stands, </span><span class="ph">&amp; the tradition which guides us.</span></p>
@@ -234,6 +236,18 @@ var QUOTES = [
   v.src = Math.min(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) < 1000 ? 'sky-s.mp4' : 'sky.mp4';
   v.preload = 'auto';
   var p = v.play(); if (p && p.catch) p.catch(function () {});
+})();
+/* The name turns letter by letter into its Greek spelling and back. It stays longer in English. */
+(function () {
+  var h = document.getElementById('nm');
+  if (!h || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var EN = 'DELPHI', GR = '\u0394E\u039B\u03A6OI', fs = parseFloat(getComputedStyle(h).fontSize), c = [];
+  h.textContent = '';
+  for (var i = 0; i < 6; i++) { var x = document.createElement('span'); x.setAttribute('aria-hidden', 'true'); x.textContent = EN[i]; h.appendChild(x); c.push(x); }
+  c.forEach(function (x) { x.style.width = (x.getBoundingClientRect().width / fs) + 'em'; });
+  function turn(to) { c.forEach(function (x, i) { setTimeout(function () { x.classList.add('t'); setTimeout(function () { x.textContent = to[i]; x.classList.remove('t'); }, 250); }, i * 170); }); }
+  var W = window.DELPHI_T || [14000, 4500];
+  (function go() { setTimeout(function () { turn(GR); setTimeout(function () { turn(EN); go(); }, W[1]); }, W[0]); })();
 })();
 </script>
 </body>
