@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /enter/
+
+Sitemap: https://astrodelphi.io/sitemap.xml
