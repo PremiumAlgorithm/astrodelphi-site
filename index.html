@@ -3,58 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Delphi · visit the oracle</title>
-<meta name="description" content="Delphi: visit the oracle and have your chart read. Your birth sky as a place you can turn, the old traditions with their sources, and counsel that leaves the choice to you. Opening soon.">
+<title>Delphi</title>
+<meta name="description" content="Delphi is an instrument for reading a birth chart: the sky as it stood, in three dimensions, and the astrological tradition with its sources named. In private testing.">
 <meta name="theme-color" content="#0b0705">
-<meta property="og:title" content="Delphi · visit the oracle">
-<meta property="og:description" content="Have your chart read. Opening soon.">
+<meta property="og:title" content="Delphi">
+<meta property="og:description" content="The sky as it stood, and the tradition with its sources named. In private testing.">
 <meta property="og:image" content="https://astrodelphi.io/sky.jpg">
 <meta property="og:url" content="https://astrodelphi.io/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:400 650;font-display:swap;src:url(fraunces.woff2) format('woff2')}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 650;font-display:swap;src:url(fraunces_i.woff2) format('woff2')}
 @font-face{font-family:'Nunito Sans';font-style:normal;font-weight:400 750;font-display:swap;src:url(nunito.woff2) format('woff2')}
-:root{--bg:#0b0705;--ink:#fff1df;--soft:#c9a585;--acc:#ff9a3a;--line:rgba(255,154,58,.28);--serif:Fraunces,Georgia,'Times New Roman',serif;--sans:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+:root{--bg:#0b0705;--ink:#f3e9dc;--soft:#a8927c;--dim:#75675a;--acc:#d98a3c;--line:rgba(217,138,60,.22);--serif:Fraunces,Georgia,'Times New Roman',serif;--sans:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 *{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.hero{position:relative;min-height:max(100svh,820px);display:grid;justify-items:center;align-items:end;overflow:hidden;padding:max(28px,env(safe-area-inset-top)) 22px clamp(84px,13svh,150px);text-align:center;isolation:isolate}
-.sky{position:absolute;left:50%;top:34%;width:min(150vmin,1240px);filter:brightness(1.18) saturate(1.08);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.cap{font:600 11.5px/1.4 var(--sans);letter-spacing:.34em;text-transform:uppercase}
+.hero{position:relative;min-height:max(100svh,820px);display:grid;justify-items:center;align-items:end;overflow:hidden;padding:max(28px,env(safe-area-inset-top)) 24px clamp(72px,11svh,128px);text-align:center;isolation:isolate}
+.sky{position:absolute;left:50%;top:36%;width:min(150vmin,1240px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;filter:saturate(.82) brightness(1.08);
   -webkit-mask-image:radial-gradient(circle closest-side,#000 38%,rgba(0,0,0,.55) 62%,transparent 96%);mask-image:radial-gradient(circle closest-side,#000 38%,rgba(0,0,0,.55) 62%,transparent 96%)}
 .sky video,.sky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.sky video{opacity:0;transition:opacity 1.6s ease}
+.sky video{opacity:0;transition:opacity 2s ease}
 .sky video.on{opacity:1}
-.veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 38%,rgba(11,7,5,.5) 58%,rgba(11,7,5,.88) 80%,#0b0705)}
-.in{max-width:760px;animation:rise 1.6s ease both}
-.eyebrow{font:600 12.5px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--acc);margin:0 0 20px .42em}
-h1{font:500 clamp(60px,14vw,132px)/.95 var(--serif);letter-spacing:.06em;margin:0 0 0 .06em;font-variation-settings:'opsz' 144;text-shadow:0 2px 40px rgba(11,7,5,.9)}
-.lead{font:italic 400 clamp(20px,3.2vw,28px)/1.3 var(--serif);color:var(--ink);margin:20px auto 0;max-width:19em;text-shadow:0 1px 24px rgba(11,7,5,.95)}
-.soon{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:11px 22px;border:1px solid var(--line);border-radius:999px;font:600 13px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--soft);background:rgba(11,7,5,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.soon i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulse 2.6s ease-in-out infinite}
-.down{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:1px;height:38px;background:linear-gradient(var(--acc),transparent);opacity:.7}
-section{padding:clamp(56px,10vw,120px) 22px;max-width:1040px;margin:0 auto}
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(26px,5vw,56px)}
-.three h2{font:500 25px/1.2 var(--serif);margin:0 0 10px;color:var(--ink)}
+.veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 40%,rgba(11,7,5,.55) 60%,rgba(11,7,5,.92) 80%,#0b0705)}
+.in{max-width:680px;animation:rise 2s ease both}
+h1{font:400 clamp(34px,6.4vw,64px)/1 var(--serif);letter-spacing:.34em;text-transform:uppercase;margin:0 0 0 .34em;font-variation-settings:'opsz' 144}
+.rule{width:44px;height:1px;background:var(--acc);margin:30px auto 26px;opacity:.8}
+.lead{font:400 clamp(17px,2.2vw,20px)/1.6 var(--serif);color:var(--ink);margin:0 auto;max-width:27em}
+.state{margin:34px 0 0;color:var(--soft)}
+section{padding:clamp(56px,9vw,112px) 24px;max-width:1040px;margin:0 auto}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:clamp(30px,5vw,60px)}
+.three div{border-top:1px solid var(--line);padding-top:24px}
+.three .cap{color:var(--acc);margin:0 0 16px}
+.three h2{font:500 21px/1.3 var(--serif);margin:0 0 10px;color:var(--ink)}
 .three p{margin:0;color:var(--soft)}
-.three div{border-top:1px solid var(--line);padding-top:22px}
-.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,6vw,80px);align-items:center}
-.fan{display:flex;justify-content:center;align-items:center}
-.fan img{width:31%;height:auto;border-radius:9px;margin:0 -3%;filter:drop-shadow(0 0 22px rgba(255,138,42,.22))}
-.fan img:nth-child(1){transform:rotate(-9deg) translateY(6%)}
-.fan img:nth-child(2){width:36%;z-index:1}
-.fan img:nth-child(3){transform:rotate(9deg) translateY(6%)}
-.cards h2{font:500 clamp(30px,5vw,46px)/1.12 var(--serif);margin:0 0 16px}
-.cards p{margin:0;color:var(--soft);max-width:30em}
-.motto{text-align:center;font:italic 400 clamp(26px,5vw,44px)/1.25 var(--serif);color:var(--ink);padding-top:0}
-.motto small{display:block;margin-top:14px;font:600 12.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--soft);font-style:normal}
-footer{border-top:1px solid var(--line);padding:30px 22px 44px;text-align:center;font-size:13.5px;color:var(--soft)}
-footer b{color:var(--ink);font-weight:600;letter-spacing:.08em}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes pulse{50%{opacity:.35}}
-@media (max-width:760px){.cards{grid-template-columns:1fr;text-align:center}.cards p{margin:0 auto}}
-@media (prefers-reduced-motion:reduce){.in{animation:none}.soon i{animation:none}html{scroll-behavior:auto}}
+.motto{text-align:center;padding-top:0}
+.motto p{margin:0;font:400 clamp(17px,2.4vw,21px)/1.4 var(--serif);letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
+.motto small{display:block;margin-top:16px;font:400 13.5px/1.5 var(--sans);color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:28px 24px 40px;text-align:center;color:var(--dim)}
+@keyframes rise{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.in{animation:none}}
 </style>
 </head>
 <body>
@@ -62,24 +51,19 @@ footer b{color:var(--ink);font-weight:600;letter-spacing:.08em}
   <div class="sky" aria-hidden="true"><img src="sky.jpg" alt=""><video id="v" muted loop playsinline preload="none" poster="sky.jpg"><source src="sky.mp4" type="video/mp4"></video></div>
   <div class="veil" aria-hidden="true"></div>
   <div class="in">
-    <p class="eyebrow">Visit the oracle</p>
     <h1>Delphi</h1>
-    <p class="lead">Have your chart read, under the sky you were born to.</p>
-    <span class="soon"><i></i>Opening soon</span>
+    <div class="rule"></div>
+    <p class="lead">An instrument for reading a birth chart: the sky as it stood, and the tradition with its sources named.</p>
+    <p class="cap state">In private testing</p>
   </div>
-  <span class="down" aria-hidden="true"></span>
 </header>
 <section class="three">
-  <div><h2>A sky you can turn</h2><p>Your birth chart as a place, not a diagram: the planets where they stood, set in three dimensions and checked against the astronomers&rsquo; own figures.</p></div>
-  <div><h2>Tradition, with its sources</h2><p>Every reading names where it comes from, down to the page of the old book. You see what the tradition says and who said it.</p></div>
-  <div><h2>Counsel, never command</h2><p>Bring a moment or a decision. The oracle lays out the forces and what the tradition suggests. The choice stays yours.</p></div>
+  <div><p class="cap">I</p><h2>The sky as it stood</h2><p>A birth chart shown as the sky itself, in three dimensions. Positions are calculated astronomy, tested against the Swiss Ephemeris and NASA JPL.</p></div>
+  <div><p class="cap">II</p><h2>The tradition, with its sources</h2><p>Interpretation is given as tradition and named as such: which author, which book, which page. Nothing is presented without where it comes from.</p></div>
+  <div><p class="cap">III</p><h2>Counsel, not instruction</h2><p>For a moment or a decision, the reading sets out what bears on it and what the tradition suggests. The choice remains with the person asking.</p></div>
 </section>
-<section class="cards">
-  <div class="fan" aria-hidden="true"><img src="card-m18.svg" alt="" loading="lazy"><img src="card-m19.svg" alt="" loading="lazy"><img src="card-m17.svg" alt="" loading="lazy"></div>
-  <div><h2>And the cards your chart is dealt</h2><p>The tarot and the sky have been read together for more than a century. Delphi shows the cards that belong to your chart, drawn in light.</p></div>
-</section>
-<section class="motto">Know thyself.<small>Carved at the temple of Delphi</small></section>
-<footer><b>DELPHI</b> &nbsp;·&nbsp; powered by AstroEngine &nbsp;·&nbsp; astrodelphi.io</footer>
+<section class="motto"><p>Know thyself</p><small>Inscribed at the temple of Apollo at Delphi</small></section>
+<footer class="cap">Delphi &nbsp;·&nbsp; astrodelphi.io</footer>
 <script>
 (function () {
   var v = document.getElementById('v');
