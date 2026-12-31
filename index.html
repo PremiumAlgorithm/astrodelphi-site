@@ -103,6 +103,11 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 .fld input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:400 15px/1 var(--sans)}
 .fld input::placeholder{color:var(--dim)}
 .msg{min-height:1.5em;margin:10px 16px 14px;text-align:center;font-size:13.5px;color:var(--soft)}
+.note:empty{min-height:0;margin:0}
+.soon{display:inline-flex;align-items:center;gap:18px;margin:24px auto 20px;text-align:left}
+.soon img{width:84px;height:84px;flex:none;display:block;border-radius:22%;box-shadow:0 0 0 1px rgba(255,226,189,.16),0 10px 34px rgba(0,0,0,.6),0 0 40px rgba(217,138,60,.16)}
+.soon b{display:block;font:500 20px/1.2 var(--serif);color:var(--ink)}
+.soon span{display:block;text-wrap:balance;margin-top:5px;font-size:15px;line-height:1.45;color:var(--soft)}
 .beta{max-width:420px;margin:14px auto 0}
 #cap{display:flex;justify-content:center;min-height:65px;margin:12px auto 0}
 .beta .fld{flex-basis:240px}
@@ -146,6 +151,7 @@ h1 span.t{color:#f0a557;text-shadow:0 0 .18em rgba(255,154,58,.75),0 0 .5em rgba
     </form>
     <div id="cap" hidden></div>
     <p class="note" id="note" role="status"></p>
+    <div class="soon"><img src="app-icon.png" width="84" height="84" alt="The Delphi app icon"><div><b>Delphi, the app</b><span>Coming to app stores near you soon</span></div></div>
   </div>
 </header>
 <section class="quote"><p class="cap" style="color:var(--acc);margin:0 0 8px">From the library</p><div class="qrow"><button class="ic qn prev" id="qp" type="button" aria-label="Previous quote" title="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><figure id="q" aria-live="polite"><blockquote></blockquote><figcaption></figcaption></figure><button class="ic qn next" id="qx" type="button" aria-label="Next quote" title="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
